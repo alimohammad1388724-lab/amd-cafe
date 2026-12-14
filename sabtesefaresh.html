@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت سفارش | AMD Café</title>
+
+    <style>
+        body {
+            background-color: #D6BFA5;
+            font-family: Tahoma, sans-serif;
+        }
+
+        header, footer {
+            background-color: #4B3027;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #F5EBDD;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #8B5E3C;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        main {
+            background-color: #F5EBDD;
+            padding: 25px;
+            margin: 10px auto;
+            border-radius: 20px;
+            max-width: 650px;
+        }
+
+        h2 {
+            color: #4B3027;
+        }
+
+        label {
+            display: block;
+            color: #4B3027;
+            margin-top: 15px;
+        }
+
+        input, select, textarea {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #8B5E3C;
+            border-radius: 10px;
+            font-family: Tahoma;
+        }
+
+        button {
+            background-color: #8B5E3C;
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-family: Tahoma;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ثبت سفارش در AMD Café</h1>
+    <p style="color:white;">نوشیدنی مورد علاقه خود را انتخاب کنید.</p>
+</header>
+
+<nav>
+    <a href="index.html">صفحه اصلی</a>
+    <a href="about.html">معرفی کافه</a>
+    <a href="tamasbama.html">تماس با ما</a>
+    <a href="sabtenam.html">ثبت نام</a>
+</nav>
+
+<main>
+    <h2>فرم سفارش نوشیدنی</h2>
+
+    <form id="orderForm">
+
+        <label>نام مشتری:</label>
+        <input type="text" id="orderName"
+               placeholder="نام و نام خانوادگی" required>
+
+        <label>شماره تلفن:</label>
+        <input type="tel" id="orderPhone"
+               placeholder="شماره تلفن مشتری" required>
+
+        <label>انتخاب نوشیدنی:</label>
+        <select id="drink" required>
+            <option value="">انتخاب کنید</option>
+            <option value="اسپرسو">قهوه اسپرسو</option>
+            <option value="کاپوچینو">کاپوچینو</option>
+            <option value="لاته">لاته</option>
+            <option value="آمریکانو">آمریکانو</option>
+            <option value="هات چاکلت">هات چاکلت</option>
+            <option value="آیس کافی">آیس کافی</option>
+            <option value="چای">چای</option>
+        </select>
+
+        <label>تعداد:</label>
+        <input type="number" id="quantity"
+               min="1" max="20" value="1" required>
+
+        <label>نوع سفارش:</label>
+        <select id="orderType">
+            <option value="سرو در کافه">سرو در کافه</option>
+            <option value="بیرون بر">بیرون بر</option>
+        </select>
+
+        <label>توضیحات بیشتر:</label>
+        <textarea id="description" rows="4"
+                  placeholder="توضیحات سفارش خود را بنویسید"></textarea>
+
+        <button type="submit">ثبت سفارش</button>
+
+    </form>
+</main>
+
+<footer>
+    <p style="color:white;">AMD Café؛ طعم دلنشین لحظه ها</p>
+</footer>
+
+<script src="cafe.js"></script>
+
+</body>
+</html>

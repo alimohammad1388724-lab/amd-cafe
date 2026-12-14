@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت نام | AMD Café</title>
+
+    <style>
+        body {
+            background-color: #D6BFA5;
+            font-family: Tahoma, sans-serif;
+        }
+
+        header, footer {
+            background-color: #4B3027;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #F5EBDD;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #8B5E3C;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        main {
+            background-color: #F5EBDD;
+            margin: 10px auto;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 600px;
+        }
+
+        h2 {
+            color: #4B3027;
+        }
+
+        input {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #8B5E3C;
+            border-radius: 10px;
+            font-family: Tahoma;
+        }
+
+        button {
+            background-color: #8B5E3C;
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: Tahoma;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>عضویت در AMD Café</h1>
+    <p style="color:white;">به خانواده مشتریان ما بپیوندید!</p>
+</header>
+
+<nav>
+    <a href="index.html">صفحه اصلی</a>
+    <a href="tamasbama.html">تماس با ما</a>
+    <a href="sabtesefaresh.html">ثبت سفارش</a>
+    <a href="about.html">معرفی کافه</a>
+</nav>
+
+<main>
+    <h2>فرم ثبت نام مشتریان</h2>
+
+    <form id="registerForm">
+
+        <input type="text" id="firstName"
+               placeholder="نام" required>
+
+        <input type="text" id="lastName"
+               placeholder="نام خانوادگی" required>
+
+        <input type="tel" id="phone"
+               placeholder="شماره تلفن" required>
+
+        <input type="email" id="email"
+               placeholder="ایمیل">
+
+        <input type="password" id="password"
+               placeholder="رمز عبور" required minlength="4">
+
+        <input type="password" id="confirmPassword"
+               placeholder="تکرار رمز عبور" required>
+
+        <button type="submit">ثبت نام</button>
+
+    </form>
+</main>
+
+<footer>
+    <p style="color:white;">AMD Café؛ از انتخاب شما سپاسگزاریم.</p>
+</footer>
+
+<script src="cafe.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | AMD Café</title>
+
+    <style>
+        body {
+            background-color: #D6BFA5;
+            font-family: Tahoma, sans-serif;
+            margin: 10px;
+        }
+
+        header, footer {
+            background-color: #4B3027;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        main {
+            background-color: #F5EBDD;
+            padding: 20px;
+            margin-top: 10px;
+            border-radius: 20px;
+        }
+
+        h2, h3 {
+            color: #4B3027;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #8B5E3C;
+            border-radius: 10px;
+            font-family: Tahoma;
+            margin: 8px;
+        }
+
+        button {
+            background-color: #8B5E3C;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: Tahoma;
+            margin: 4px;
+        }
+
+        .deleteButton {
+            background-color: #A33B32;
+        }
+
+        .logoutButton {
+            background-color: #4B3027;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #D6BFA5;
+            padding: 20px;
+            border-radius: 15px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #4B3027;
+        }
+
+        .tableBox {
+            overflow-x: auto;
+            margin-top: 15px;
+            background-color: white;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #D6BFA5;
+            text-align: center;
+            color: #4B3027;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #8B5E3C;
+            color: white;
+        }
+
+        #adminPanel {
+            display: none;
+        }
+
+        #loginBox {
+            max-width: 450px;
+            margin: 30px auto;
+            text-align: center;
+            background-color: #D6BFA5;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        #loginBox input {
+            width: 85%;
+            box-sizing: border-box;
+        }
+
+        .section {
+            margin-top: 35px;
+        }
+
+        footer {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AMD Café</h1>
+    <h3 style="color:white;">پنل مدیریت کافه</h3>
+</header>
+
+<main>
+
+    <!-- قسمت ورود مدیر -->
+
+    <div id="loginBox">
+
+        <h2>ورود مدیر</h2>
+
+        <p>برای مشاهده اطلاعات مشتریان و سفارش ها رمز عبور را وارد کنید.</p>
+
+        <form id="loginForm">
+
+            <input type="password"
+                   id="adminPassword"
+                   placeholder="رمز عبور مدیر"
+                   required>
+
+            <br>
+
+            <button type="submit">ورود به پنل مدیریت</button>
+
+        </form>
+
+    </div>
+
+    <!-- پنل اصلی -->
+
+    <div id="adminPanel">
+
+        <h2>خوش آمدید، مدیر کافه!</h2>
+
+        <button class="logoutButton" onclick="adminLogout()">
+            خروج از پنل
+        </button>
+
+        <!-- آمار -->
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>تعداد مشتریان</h3>
+                <div class="number" id="customerCount">0</div>
+            </div>
+
+            <div class="card">
+                <h3>تعداد سفارش ها</h3>
+                <div class="number" id="orderCount">0</div>
+            </div>
+
+        </div>
+
+        <!-- جدول مشتریان -->
+
+        <div class="section">
+
+            <h2>مدیریت مشتریان</h2>
+
+            <div class="tableBox">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>نام مشتری</th>
+                            <th>شماره تلفن</th>
+                            <th>ایمیل</th>
+                            <th>تاریخ ثبت نام</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customerTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- جدول سفارش ها -->
+
+        <div class="section">
+
+            <h2>مدیریت سفارش ها</h2>
+
+            <div class="tableBox">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>نام مشتری</th>
+                            <th>شماره تلفن</th>
+                            <th>نوشیدنی</th>
+                            <th>تعداد</th>
+                            <th>نوع سفارش</th>
+                            <th>وضعیت</th>
+                            <th>تاریخ</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orderTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <p style="color:white;">AMD Café | مدیریت اطلاعات کافه</p>
+</footer>
+
+<script src="cafe.js"></script>
+
+</body>
+</html>
